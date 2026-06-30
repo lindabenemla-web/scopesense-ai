@@ -1,4 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ScopeSense AI
+
+**AI-powered client brief analyzer for freelancers and service providers.**
+
+## What it does
+
+ScopeSense AI helps freelancers understand unclear client messages faster. Paste a messy client brief and get an instant breakdown:
+
+- What the client actually wants
+- Brief clarity score (0–100)
+- What information is missing
+- Suggested follow-up questions
+- Red flags and risk level
+- Estimated effort
+- A ready-to-send reply draft
+- A simple project plan
+- The single most important next step
+
+## Why I built it
+
+Every freelancer has received a message like *"can you help with our website? we'd need it quite quickly and the budget isn't set yet."* Parsing those takes time and mental energy. ScopeSense AI handles the analysis so you can focus on the work.
+
+## How it works
+
+1. User pastes a client message and fills in context (service type, deadline, budget, tone)
+2. The app calls the Claude API (or uses a built-in demo fallback if no key is set)
+3. Claude returns a structured JSON analysis
+4. The UI renders it as a polished dashboard with cards, risk indicators, and a copy-ready reply draft
+
+## Tools used
+
+- **Next.js 15** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **Claude API** (`claude-opus-4-8`) — AI analysis
+- **Vercel** — deployment target
+
+## Run locally
+
+```bash
+git clone <your-repo>
+cd scopesense-ai
+npm install
+
+# Optional: add your Claude API key
+cp .env.example .env.local
+# Edit .env.local → ANTHROPIC_API_KEY=your_key
+
+npm run dev
+```
+
+Open http://localhost:3000. Works without an API key using built-in demo data.
+
+## Deploy to Vercel
+
+```bash
+npx vercel
+```
+
+Or connect the repo in the Vercel dashboard and add `ANTHROPIC_API_KEY` as an environment variable.
+
+## What I would build next
+
+- Multiple service type templates with tailored prompts
+- Brief history — save and revisit past analyses
+- Export to PDF
+- Rate calculator — suggest pricing based on scope
+- Slack/email integration — analyze briefs from your inbox
+
+---
+
+*This is a Next.js project. Original bootstrap notes below.*
 
 ## Getting Started
 
